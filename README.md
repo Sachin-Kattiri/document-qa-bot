@@ -73,7 +73,7 @@ streamlit run app.py
 
 ```
 document-qa-bot/
-├── .env                  # Your API key (not committed to git)
+├── .env                  # Your API key
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
