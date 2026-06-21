@@ -77,15 +77,15 @@ document-qa-bot/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── data/                 # Put your source PDFs/DOCX here
-├── db/                   # Persistent ChromaDB storage (auto-generated)
+├── data/                 
+├── db/                   
 └── src/
     ├── __init__.py
-    ├── config.py         # Configuration & constants
-    ├── ingest.py         # Extracts, chunks, embeds, and stores documents
-    ├── query.py          # Retrieval + grounded answer generation
-    ├── main.py           # CLI chat loop
-    └── app.py            # Optional Streamlit UI
+    ├── config.py         
+    ├── ingest.py         
+    ├── query.py          
+    ├── main.py           
+    └── app.py            
 ```
 
 ## How it works
@@ -98,12 +98,3 @@ document-qa-bot/
    the top-k most similar chunks, and feeds them to `gemini-2.5-flash-preview-09-2025`
    with a strict grounding prompt so it only answers from your documents and
    cites sources.
-
-## Troubleshooting
-
-- **Import errors**: make sure you're running scripts from inside `src/`.
-- **Empty/garbage answers**: confirm `ingest.py` ran successfully and `data/`
-  isn't empty.
-- **Rate limit errors during ingest**: `ingest.py` already batches uploads;
-  you can add a short `time.sleep()` between batches in `save_to_vector_db`
-  if you hit limits with large document sets.
